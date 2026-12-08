@@ -48,7 +48,7 @@ export const PROFILE_DATA = {
   heroTagline:
     "FULL-STACK WEB & BACKEND DEVELOPER TURNING IDEAS INTO SECURE, SCALABLE & DATA-DRIVEN DIGITAL SOLUTIONS.",
   aboutParagraph:
-    "I'm Syauqi Ahmad, an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with hands-on experience building a full-stack hospital IT system (ICT Helpdesk & Asset Management) at Rumah Sakit Pertamina Jaya. Certified across 6 industry credentials including Cisco Cybersecurity, Data Analytics, Python Essentials, and BNSP Computer Programming, I combine full-stack web development, security vulnerability research (CVSS 7.5), and data analytics (Python & Tableau) to build secure, scalable digital solutions.",
+    "I'm Syauqi Ahmad, an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with hands-on experience building a full-stack hospital IT system (ICT Helpdesk & Asset Management) at Rumah Sakit Pertamina Jaya. Certified across 6 industry credentials including Cisco Cybersecurity, Data Analytics, Python Essentials, and BNSP Computer Programming, I combine full-stack web & backend development, security vulnerability research (CVSS 7.5), and data analytics (Python & Tableau) to build secure, scalable digital solutions.",
   metrics: [
     { value: "3.47", label: "GPA / 4.00 AT UIN JAKARTA" },
     { value: "500+", label: "STUDENT ASPIRATIONS MANAGED" },
@@ -86,7 +86,11 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: "FULL-STACK WEB DEVELOPMENT",
     description:
       "Building responsive, database-driven web applications using Next.js, Python (Flask), CodeIgniter, PHP, and MySQL with RBAC security and clean UI/UX.",
-    highlights: ["Next.js & Prisma ORM", "Python (Flask) & CodeIgniter", "MySQL & RBAC Security"],
+    highlights: [
+      "Next.js & Prisma ORM",
+      "Python (Flask) & CodeIgniter",
+      "MySQL & RBAC Security",
+    ],
   },
   {
     id: "service-sec",
@@ -106,7 +110,11 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: "DATA ANALYTICS & SYSTEMS",
     description:
       "Transforming large transactional and survey datasets into interactive Tableau dashboards and strategic reports using Python (pandas), SQL, and Excel.",
-    highlights: ["Tableau Public & Pandas", "SQL Querying", "327K+ Rows & 500+ Survey Data"],
+    highlights: [
+      "Tableau Public & Pandas",
+      "SQL Querying",
+      "327K+ Rows & 500+ Survey Data",
+    ],
   },
 ];
 
@@ -255,7 +263,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     category: "INVENTORY & FORECASTING",
     year: "2026",
     title: "SMARTINVT — INVENTORY, FORECASTING & K3 SYSTEM",
-    subtitle: "Flask & MySQL Stock Management with Depletion Forecasting & K3 Tracking",
+    subtitle:
+      "Flask & MySQL Stock Management with Depletion Forecasting & K3 Tracking",
     tags: ["PYTHON", "FLASK", "MYSQL", "SCIKIT-LEARN", "PANDAS"],
     palette: ["#10B981", "#FBBF24", "#FF4D00"],
     summary:
@@ -278,7 +287,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     category: "DATA ANALYTICS & BI",
     year: "2026",
     title: "E-COMMERCE DISCOUNT & PROFITABILITY EVALUATION",
-    subtitle: "327K+ Transaction Pipeline & Interactive Tableau Public Dashboard (2021–2025)",
+    subtitle:
+      "327K+ Transaction Pipeline & Interactive Tableau Public Dashboard (2021–2025)",
     tags: ["TABLEAU PUBLIC", "PYTHON", "PANDAS", "GOOGLE COLAB"],
     palette: ["#2563EB", "#1C1C1C", "#EBE7E0"],
     summary:
@@ -308,7 +318,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     badge: "100% BLACK-BOX TEST PASS RATE",
     summary:
       "Designed and built a full-stack web-based ICT Helpdesk & Asset Management system (Next.js, MySQL, Prisma ORM), replacing a fully manual hospital-wide ticketing and asset-tracking process with real-time digital integration.",
-    metrics: "Secured Staff, Technician & Admin workflows via RBAC with 100% Black-box test pass rate.",
+    metrics:
+      "Secured Staff, Technician & Admin workflows via RBAC with 100% Black-box test pass rate.",
     slotLabel: "SLOT EXP-01 • RSPJ ICT HELPDESK & ASSET SYSTEM",
     image: "/images/RSPJ3.png",
   },
@@ -322,7 +333,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     badge: "100% CROSS-DEVICE ACCESSIBILITY",
     summary:
       "Developed a responsive Company Profile website using HTML, CSS, and JavaScript while designing UI/UX navigation flows alongside Senior Developers.",
-    metrics: "Aligned with 95% of project technical requirements & 100% cross-device compatibility.",
+    metrics:
+      "Aligned with 95% of project technical requirements & 100% cross-device compatibility.",
     slotLabel: "SLOT EXP-02 • MEGA BAJA COMPANY PROFILE MOCKUP",
     image: "/images/mgbaja.jpg",
   },
@@ -336,7 +348,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     badge: "500+ STUDENT CONSTITUENTS",
     summary:
       "Managed, structured, and advocated academic & facility aspirations from over 500 FST students directly to the faculty deanery using data-driven survey reports.",
-    metrics: "Processed 500+ student survey responses into actionable deanery policy briefs.",
+    metrics:
+      "Processed 500+ student survey responses into actionable deanery policy briefs.",
     slotLabel: "SLOT EXP-03 • SEMA FST ASPIRATION DATA REPORT",
     image: "/images/sema.png",
   },
@@ -350,7 +363,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     badge: "40+ HOURS INTENSIVE TRAINING",
     summary:
       "Selected for a Google-supported developer community, completing 40+ hours of hands-on workshops in SQL databases, UI/UX engineering, and Back-End Web Development.",
-    metrics: "Certified in Web Development (Back-End) by GDGOC & OrCampus (2025).",
+    metrics:
+      "Certified in Web Development (Back-End) by GDGOC & OrCampus (2025).",
     slotLabel: "SLOT EXP-04 • GDGOC UIN JAKARTA WORKSHOP",
     image: "/images/gdgoc.jpg",
   },
@@ -364,7 +378,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     badge: "200+ ATTENDEES & 50+ MENTEES",
     summary:
       "Designed 3+ emergency protocols and risk management plans for 200+ event attendees (K3 Division 2024), and mentored 50+ junior students in organizational leadership (Kabim 2025).",
-    metrics: "Zero safety incidents across 200+ participants; guided 50+ freshmen.",
+    metrics:
+      "Zero safety incidents across 200+ participants; guided 50+ freshmen.",
     slotLabel: "SLOT EXP-05 • MEETUP SISTEM INFORMASI",
     image: "/images/metup.jpg",
   },
@@ -378,7 +393,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     badge: "ZERO-DEFICIT INVENTORY",
     summary:
       "Managed technical equipment inventory and cross-division facility procurement for the major departmental anniversary event serving hundreds of participants.",
-    metrics: "100% technical facility availability with zero equipment deficit.",
+    metrics:
+      "100% technical facility availability with zero equipment deficit.",
     slotLabel: "SLOT EXP-06 • MILAD SISTEM INFORMASI",
     image: "/images/milad.jpeg",
   },
