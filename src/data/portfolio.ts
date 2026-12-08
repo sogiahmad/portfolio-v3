@@ -42,17 +42,17 @@ export const PROFILE_DATA = {
   brand: "SYAUQI",
   brandLower: "syauqi",
   fullName: "SYAUQI AHMAD",
-  roleBadge: "INFORMATION SYSTEMS STUDENT",
+  roleBadge: "FULL-STACK WEB & BACKEND DEVELOPER",
   location: "BASED IN JAKARTA, INDONESIA",
-  
+
   heroTagline:
-    "INFORMATION SYSTEMS STUDENT TURNING IDEAS INTO SECURE, SCALABLE & DATA-DRIVEN WEB INTERFACES.",
+    "FULL-STACK WEB & BACKEND DEVELOPER TURNING IDEAS INTO SECURE, SCALABLE & DATA-DRIVEN DIGITAL SOLUTIONS.",
   aboutParagraph:
-    "I'm Syauqi Ahmad, an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with hands-on experience building a full-stack hospital IT system (ICT Helpdesk & Asset Management) at Rumah Sakit Pertamina Jaya. Certified in Cisco Cybersecurity, Data Analytics, and BNSP Computer Programming, I combine full-stack web development, security vulnerability research (CVSS 7.5), and data-driven advocacy to build secure, scalable digital solutions.",
+    "I'm Syauqi Ahmad, an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with hands-on experience building a full-stack hospital IT system (ICT Helpdesk & Asset Management) at Rumah Sakit Pertamina Jaya. Certified across 6 industry credentials including Cisco Cybersecurity, Data Analytics, Python Essentials, and BNSP Computer Programming, I combine full-stack web development, security vulnerability research (CVSS 7.5), and data analytics (Python & Tableau) to build secure, scalable digital solutions.",
   metrics: [
     { value: "3.47", label: "GPA / 4.00 AT UIN JAKARTA" },
     { value: "500+", label: "STUDENT ASPIRATIONS MANAGED" },
-    { value: "5", label: "INDUSTRY CERTIFICATIONS" },
+    { value: "6", label: "INDUSTRY CERTIFICATIONS" },
   ],
   contact: {
     email: "sogiahmad123@gmail.com",
@@ -85,8 +85,8 @@ export const SERVICES_DATA: ServiceItem[] = [
     tabColor: "#1B6B3A",
     title: "FULL-STACK WEB DEVELOPMENT",
     description:
-      "Building responsive, database-driven web applications using Next.js, Python (Flask), PHP, and MySQL with RBAC security and clean UI/UX.",
-    highlights: ["Next.js & Prisma ORM", "Python (Flask) & PHP", "MySQL & RBAC Security"],
+      "Building responsive, database-driven web applications using Next.js, Python (Flask), CodeIgniter, PHP, and MySQL with RBAC security and clean UI/UX.",
+    highlights: ["Next.js & Prisma ORM", "Python (Flask) & CodeIgniter", "MySQL & RBAC Security"],
   },
   {
     id: "service-sec",
@@ -105,8 +105,8 @@ export const SERVICES_DATA: ServiceItem[] = [
     tabColor: "#D99B16",
     title: "DATA ANALYTICS & SYSTEMS",
     description:
-      "Transforming raw survey and operational datasets into strategic reports using SQL, Excel, and Cisco-certified analytical methodologies.",
-    highlights: ["Cisco Data Analytics", "SQL Querying", "500+ Constituent Data"],
+      "Transforming large transactional and survey datasets into interactive Tableau dashboards and strategic reports using Python (pandas), SQL, and Excel.",
+    highlights: ["Tableau Public & Pandas", "SQL Querying", "327K+ Rows & 500+ Survey Data"],
   },
 ];
 
@@ -132,7 +132,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "RSPJ • ICT HELPDESK TICKETING DASHBOARD",
       "RSPJ • REAL-TIME ASSET TRACKING & RBAC",
     ],
-    repoUrl: "https://github.com/uqi19",
+    repoUrl: "https://github.com/sogiahmad/ict-helpdesk-rspj",
   },
   {
     id: "proj-02",
@@ -178,7 +178,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "FLASK CATALOG & SEARCH INTERFACE",
       "MYSQL SCHEMA & AUTHENTICATION VIEW",
     ],
-    repoUrl: "https://github.com/uqi19",
+    repoUrl: "https://github.com/sogiahmad/journal-science-book-flask",
   },
   {
     id: "proj-04",
@@ -201,7 +201,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "DIMSKUY!! • STOREFRONT LANDING PAGE",
       "DIMSKUY!! • AJAX ORDERING WORKFLOW",
     ],
-    repoUrl: "https://github.com/uqi19",
+    repoUrl: "https://github.com/sogiahmad/dimskuy-web",
   },
   {
     id: "proj-05",
@@ -225,6 +225,75 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "MEGA BAJA • RESPONSIVE NAVIGATION FLOW",
     ],
     repoUrl: "https://www.linkedin.com/in/uqi19/",
+  },
+  {
+    id: "proj-06",
+    number: "06",
+    category: "FULL-STACK & GIS",
+    year: "2026",
+    title: "BULUSGEO — URBAN PUBLIC FACILITY WEBGIS",
+    subtitle: "Lebak Bulus Public Facility Mapping & Interactive Leaflet Portal",
+    tags: ["CODEIGNITER", "LEAFLET.JS", "BOOTSTRAP 4", "JAVASCRIPT"],
+    palette: ["#6D28D9", "#1C1C1C", "#EBE7E0"],
+    summary:
+      "Centralized spatial information for 20 public facilities across 5 categories in Lebak Bulus into an interactive WebGIS portal using CodeIgniter and Leaflet.js, improving local public service discoverability.",
+    impact: [
+      "Mapped 20 public facilities across Transit & Hub, Education, Healthcare, Worship, and Public Space with keyword and category filtering.",
+      "Accelerated citizen navigation by combining instant category search, field-photo verification popups, and direct Google Maps routing in a single responsive interface.",
+      "Built multi-basemap Leaflet controls and facility drawer navigation for smooth local exploration.",
+    ],
+    images: ["/images/bulus1.png", "/images/bulus2.png"],
+    slotLabels: [
+      "BULUSGEO • LEBAK BULUS PUBLIC FACILITIES GALLERY",
+      "BULUSGEO • LANDING HERO, SEARCH & CATEGORY FILTER",
+    ],
+    repoUrl: "https://github.com/sogiahmad",
+  },
+  {
+    id: "proj-07",
+    number: "07",
+    category: "INVENTORY & FORECASTING",
+    year: "2026",
+    title: "SMARTINVT — INVENTORY, FORECASTING & K3 SYSTEM",
+    subtitle: "Flask & MySQL Stock Management with Depletion Forecasting & K3 Tracking",
+    tags: ["PYTHON", "FLASK", "MYSQL", "SCIKIT-LEARN", "PANDAS"],
+    palette: ["#10B981", "#FBBF24", "#FF4D00"],
+    summary:
+      "Replaced manual stock logs with a real-time inventory and transaction system built on Python (Flask) and MySQL, ensuring 100% traceable stock-in and stock-out records.",
+    impact: [
+      "Reduced stockout and workplace safety risks by integrating automated depletion forecasting and K3 safety equipment lifespan alerts.",
+      "Supported timely procurement decisions with real-time stock tracking, transaction history, and market price lookup.",
+      "Configured environment variables and Gunicorn support for reliable deployment.",
+    ],
+    images: ["/images/smartinvt1.png", "/images/smartinvt2.png"],
+    slotLabels: [
+      "SMARTINVT • INVENTORY & FORECASTING DASHBOARD",
+      "SMARTINVT • STOCK TRANSACTIONS & K3 MONITORING",
+    ],
+    repoUrl: "https://github.com/sogiahmad/smartinvt-flask",
+  },
+  {
+    id: "proj-08",
+    number: "08",
+    category: "DATA ANALYTICS & BI",
+    year: "2026",
+    title: "E-COMMERCE DISCOUNT & PROFITABILITY EVALUATION",
+    subtitle: "327K+ Transaction Pipeline & Interactive Tableau Public Dashboard (2021–2025)",
+    tags: ["TABLEAU PUBLIC", "PYTHON", "PANDAS", "GOOGLE COLAB"],
+    palette: ["#2563EB", "#1C1C1C", "#EBE7E0"],
+    summary:
+      "Analyzed 327,028 e-commerce transaction records across 15 product categories (2021–2025) using Python (pandas) and Tableau Public, pinpointing the 1%–20% discount range as the primary profit driver generating 77.90% of total net profit.",
+    impact: [
+      "Formulated data-backed promotional guardrails by flagging extreme discounts (>40%) that erode margins into net losses on vulnerable categories like Electronics (-6.29% margin).",
+      "Built an interactive Tableau Public dashboard combining KPI cards, dual-axis profit-margin charts, and category sensitivity filters for safer margin control.",
+      "Processed and engineered relational e-commerce tables in Python (pandas) into a visualization-ready dataset.",
+    ],
+    images: ["/images/tableau1.png", "/images/tableau2.png"],
+    slotLabels: [
+      "TABLEAU PUBLIC • DISCOUNT & PROFITABILITY DASHBOARD",
+      "PYTHON PANDAS • CATEGORY SENSITIVITY & CORRELATION",
+    ],
+    repoUrl: "https://github.com/sogiahmad",
   },
 ];
 

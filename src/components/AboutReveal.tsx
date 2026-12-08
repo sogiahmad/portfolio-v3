@@ -21,6 +21,8 @@ const HIGHLIGHT_TOKENS = new Set([
   "Jaya.",
   "(CVSS",
   "7.5),",
+  "Python",
+  "Tableau",
 ]);
 
 function BlueprintGearSvg({
@@ -617,7 +619,6 @@ export default function AboutReveal() {
           })}
         </div>
 
-        {/* Education Snapshot Cards - Warna Permukaan Disamakan dengan Card Angka */}
         <div
           ref={eduBoxRef}
           className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto"

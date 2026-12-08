@@ -17,9 +17,9 @@ const PRIMARY_BAND_ITEMS = [
 
 const SECONDARY_BAND_ITEMS = [
   "NEXT.JS · PRISMA · MYSQL",
+  "PYTHON · PANDAS · TABLEAU",
   "CVSS 7.5 SECURITY AUDIT",
   "BNSP & CISCO CERTIFIED",
-  "BUILT IN JAKARTA",
 ];
 
 export default function BrandBanner() {
@@ -32,22 +32,22 @@ export default function BrandBanner() {
   } | null>(null);
 
   useEffect(() => {
-  const ctx = gsap.context(() => {
-    gsap.from(".banner-entrance", {
-      y: 42,
-      opacity: 0,
-      duration: 0.82,
-      stagger: 0.14,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 80%",
-        toggleActions: "play reverse play reverse",
-      },
-    });
-  }, sectionRef);
-  return () => ctx.revert();
-}, []);
+    const ctx = gsap.context(() => {
+      gsap.from(".banner-entrance", {
+        y: 42,
+        opacity: 0,
+        duration: 0.82,
+        stagger: 0.14,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          toggleActions: "play reverse play reverse",
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -81,7 +81,6 @@ export default function BrandBanner() {
       onClick={handleSectionClick}
       className="section-curve -mt-10 relative z-30 pt-14 pb-24 md:pt-20 md:pb-32 bg-obsidian border-t border-white/10 shadow-[0_-25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
     >
-      {/* === LATAR SILUET KOTA JAKARTA + GOLD SPOTLIGHT REVEAL === */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 select-none"
@@ -147,9 +146,9 @@ export default function BrandBanner() {
         <div className="pt-2 pb-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <div className="md:col-span-3 flex items-center justify-between pr-4">
             <ul className="font-sans font-bold text-[10px] tracking-[0.16em] text-neutral-300 uppercase space-y-1">
-              <li>NEXT.JS · PRISMA</li>
-              <li>PYTHON · FLASK · MYSQL</li>
-              <li>SECURITY AUDIT</li>
+              <li>NEXT.JS · PRISMA · FLASK</li>
+              <li>PYTHON · PANDAS · TABLEAU</li>
+              <li>SECURITY AUDIT · MYSQL</li>
             </ul>
             <ArrowRight className="w-3.5 h-3.5 text-amber-400/70 hidden md:block" />
           </div>
@@ -260,8 +259,8 @@ export default function BrandBanner() {
           </h3>
 
           <p className="mt-5 font-sans text-sm md:text-base text-neutral-300 leading-relaxed max-w-md">
-            Browse systems engineered for security, accessibility and data
-            clarity — crafted in Jakarta to solve real institutional needs.
+            Browse full-stack platforms, security audits and analytics
+            dashboards — crafted in Jakarta to solve real institutional needs.
           </p>
 
           <div className="mt-7">

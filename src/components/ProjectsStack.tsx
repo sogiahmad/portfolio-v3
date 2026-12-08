@@ -8,14 +8,15 @@ import { PROJECTS_DATA, ProjectItem } from "@/data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type ProjectFilter = "all" | "fullstack" | "security";
+type ProjectFilter = "all" | "fullstack" | "security" | "data";
 
 const STRIP_ITEMS = [
   "NEXT.JS & PRISMA ORM",
   "CVSS 7.5 SECURITY AUDIT",
   "PYTHON FLASK & MYSQL",
+  "TABLEAU & PANDAS ANALYTICS",
+  "BULUSGEO & SMARTINVT",
   "RBAC & BCRYPT AUTH",
-  "RSPJ · MEGA BAJA · DIMSKUY",
 ];
 
 const FALLBACK_THREE_DOTS = ["#10B981", "#FBBF24", "#FF4D00"];
@@ -29,7 +30,15 @@ function matchesProjectFilter(
   if (filter === "security") {
     return cat.includes("SECURITY") || cat.includes("CYBER");
   }
-  return !cat.includes("SECURITY") && !cat.includes("CYBER");
+  if (filter === "data") {
+    return cat.includes("DATA") || cat.includes("BI");
+  }
+  return (
+    !cat.includes("SECURITY") &&
+    !cat.includes("CYBER") &&
+    !cat.includes("DATA") &&
+    !cat.includes("BI")
+  );
 }
 
 function getThreeDistinctDots(palette?: string[]): string[] {
@@ -65,7 +74,6 @@ export default function ProjectsStack() {
   const isSingleCard = listToRender.length === 1;
   const safeActiveIdx = Math.min(activeCardIdx, listToRender.length - 1);
 
-  // Animasi masuk header Projects tetap berjalan normal seperti semula
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".projects-header-entrance", {
@@ -84,7 +92,6 @@ export default function ProjectsStack() {
     return () => ctx.revert();
   }, []);
 
-  // Setup stack scrolltrigger & refresh posisi section bawah saat filter berubah (termasuk Security Audit 1 kartu)
   useEffect(() => {
     cardsRef.current = cardsRef.current.slice(0, listToRender.length);
 
@@ -163,7 +170,6 @@ export default function ProjectsStack() {
       ref={containerRef}
       className="section-curve -mt-10 relative z-20 pt-20 pb-28 md:pt-28 md:pb-36 px-6 md:px-12 bg-obsidian border-t border-white/10 shadow-[0_-25px_60px_rgba(0,0,0,0.65)] overflow-x-clip"
     >
-      {/* Latar Jakarta Skyline 3 Diam (Fixed) Tanpa Celah & Tanpa Mematikan Sticky Cards */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 [clip-path:inset(0_round_2.25rem_2.25rem_0_0)] md:[clip-path:inset(0_round_3.5rem_3.5rem_0_0)]"
@@ -175,7 +181,6 @@ export default function ProjectsStack() {
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/50 to-obsidian/90" />
       </div>
 
-      {/* Header Section */}
       <div className="relative z-10 max-w-[1180px] mx-auto">
         <div className="projects-header-entrance section-reveal-item text-center mb-10 md:mb-14">
           <div className="inline-flex items-center gap-2 font-sans font-bold text-[11px] tracking-[0.2em] text-neutral-400 uppercase mb-3">
@@ -193,13 +198,13 @@ export default function ProjectsStack() {
             PROJECTS
           </h2>
 
-          {/* v.3 Quick Category Filter */}
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2">
             {(
               [
                 { key: "all", label: "All Projects" },
                 { key: "fullstack", label: "Full-Stack & Systems" },
                 { key: "security", label: "Security Audit" },
+                { key: "data", label: "Data & BI" },
               ] as const
             ).map((tab) => {
               const isSelected = activeFilter === tab.key;
@@ -227,7 +232,6 @@ export default function ProjectsStack() {
         </div>
       </div>
 
-      {/* Container Kartu Ramping di Tengah */}
       <div
         key={`list-${activeFilter}-${filterAnimTick}`}
         className="relative z-10 max-w-[920px] mx-auto"
@@ -263,7 +267,6 @@ export default function ProjectsStack() {
                     : "border-white/[0.12] hover:border-white/25"
                 }`}
               >
-                {/* Garis Kilau Emas / Oranye Tipis di Tepi Atas Card Aktif */}
                 <div
                   aria-hidden="true"
                   style={{
@@ -277,7 +280,6 @@ export default function ProjectsStack() {
                   }`}
                 />
 
-                {/* Spotlight Cahaya Halus Mengikuti Kursor di Dalam Card */}
                 <div
                   aria-hidden="true"
                   style={{
@@ -287,7 +289,6 @@ export default function ProjectsStack() {
                   className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-0"
                 />
 
-                {/* Compact Precision Header */}
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                   <div className="flex items-start sm:items-center gap-5 md:gap-6">
                     <span
@@ -308,7 +309,6 @@ export default function ProjectsStack() {
                         {project.title}
                       </h3>
 
-                      {/* Sub / Tags dengan Animasi Gerak Seperti About & Services */}
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {project.tags.map((tag, tIdx) => (
                           <span
@@ -332,9 +332,7 @@ export default function ProjectsStack() {
                     </div>
                   </div>
 
-                  {/* Right Actions: 3 Titik Beda Warna Gonta-Ganti + Tombol CASE DETAILS */}
                   <div className="flex items-center gap-3.5 self-start lg:self-center shrink-0">
-                    {/* 3 Titik Berbeda Warna dengan Gerakan & Gonta-Ganti Warna */}
                     <div
                       title="Color Cycle Indicators"
                       className="hidden sm:flex items-center gap-2 mr-0.5"
@@ -352,7 +350,6 @@ export default function ProjectsStack() {
                       ))}
                     </div>
 
-                    {/* Tombol CASE DETAILS dengan Efek Border Berputar Mengelilingi (seperti DEPLOY MODULE) */}
                     <div className="relative rounded-full p-[1.5px] overflow-hidden shadow-[0_0_20px_rgba(251,191,36,0.14)] hover:shadow-[0_0_28px_rgba(255,77,0,0.35)] transition-shadow duration-300">
                       <span
                         aria-hidden="true"
@@ -375,7 +372,6 @@ export default function ProjectsStack() {
                   </div>
                 </div>
 
-                {/* 2-Column Pure Image Tanpa Bezel Hitam, Fit Sesuai Rasio Asli & Rounded */}
                 <div className="relative z-10 mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                   {project.images.map((imgSrc, sIdx) => (
                     <div
@@ -412,7 +408,6 @@ export default function ProjectsStack() {
           })}
         </div>
 
-        {/* Strip Marquee Kecil di Bagian Bawah Section (Pause saat Hover) */}
         <div className="group/marquee mt-10 rounded-full bg-white/[0.03] hover:border-amber-400/25 border border-white/10 py-2.5 overflow-hidden select-none transition-colors">
           <div className="flex w-max animate-marquee-left group-hover/marquee:[animation-play-state:paused] items-center">
             {[...STRIP_ITEMS, ...STRIP_ITEMS, ...STRIP_ITEMS].map(
@@ -429,7 +424,6 @@ export default function ProjectsStack() {
         </div>
       </div>
 
-      {/* Case Study Detail Modal */}
       {selectedProject && (
         <div
           onClick={() => setSelectedProject(null)}
@@ -478,7 +472,7 @@ export default function ProjectsStack() {
 
             <div className="mt-6 pt-5 border-t border-white/10">
               <h4 className="font-sans font-bold text-xs tracking-[0.15em] text-neutral-400 uppercase mb-3">
-                KEY ENGINEERING &amp; SECURITY IMPACT
+                KEY ENGINEERING, SECURITY &amp; DATA IMPACT
               </h4>
               <ul className="space-y-2.5">
                 {selectedProject.impact.map((point, idx) => (

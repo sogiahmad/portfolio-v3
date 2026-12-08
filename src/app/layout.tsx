@@ -41,9 +41,9 @@ const serifFont = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Syauqi Ahmad | Information Systems & Full-Stack Portfolio",
+  title: "Syauqi Ahmad | Full-Stack Web & Backend Developer",
   description:
-    "Portfolio of Syauqi Ahmad — Information Systems Student at UIN Jakarta, Full-Stack Developer, Security Researcher, and Data Analyst.",
+    "Portfolio of Syauqi Ahmad — Full-Stack Web & Backend Developer, Security Researcher (CVSS 7.5), and Data Analyst (Python & Tableau) at UIN Jakarta.",
 };
 
 export default function RootLayout({

@@ -42,25 +42,46 @@ interface TechTile {
 
 const TECH_TILES: TechTile[] = [
   {
-    id: "mysql",
-    label: "MYSQL",
+    id: "nextjs",
+    label: "NEXT.JS & PRISMA",
     category: "stack",
-    iconType: "db",
-    accentClass: "text-sky-400",
+    iconType: "backend",
+    accentClass: "text-emerald-400",
   },
   {
-    id: "javascript",
-    label: "JAVASCRIPT",
+    id: "python-flask",
+    label: "PYTHON, FLASK & PANDAS",
     category: "stack",
     iconType: "js",
     accentClass: "text-amber-300",
   },
   {
-    id: "php",
-    label: "PHP",
+    id: "tableau-public",
+    label: "TABLEAU PUBLIC",
+    category: "stack",
+    iconType: "data",
+    accentClass: "text-sky-400",
+  },
+  {
+    id: "mysql",
+    label: "MYSQL & SQL",
+    category: "stack",
+    iconType: "db",
+    accentClass: "text-cyan-400",
+  },
+  {
+    id: "codeigniter-leaflet",
+    label: "CODEIGNITER & LEAFLET",
     category: "stack",
     iconType: "php",
     accentClass: "text-indigo-400",
+  },
+  {
+    id: "javascript",
+    label: "JAVASCRIPT",
+    category: "stack",
+    iconType: "terminal" as never,
+    accentClass: "text-yellow-300",
   },
   {
     id: "html5",
@@ -71,31 +92,10 @@ const TECH_TILES: TechTile[] = [
   },
   {
     id: "css3",
-    label: "CSS3",
+    label: "CSS3 & UI/UX",
     category: "stack",
     iconType: "css",
-    accentClass: "text-cyan-400",
-  },
-  {
-    id: "cisco-data",
-    label: "CISCO DATA ANALYTICS",
-    category: "certifications",
-    iconType: "data",
-    accentClass: "text-amber-400",
-  },
-  {
-    id: "bnsp",
-    label: "BNSP PROGRAMMER",
-    category: "certifications",
-    iconType: "cert",
-    accentClass: "text-emerald-400",
-  },
-  {
-    id: "gdgoc-be",
-    label: "GDGOC BACK-END",
-    category: "certifications",
-    iconType: "backend",
-    accentClass: "text-violet-400",
+    accentClass: "text-pink-400",
   },
   {
     id: "git-github",
@@ -105,11 +105,46 @@ const TECH_TILES: TechTile[] = [
     accentClass: "text-orange-400",
   },
   {
-    id: "security-audit",
-    label: "SECURITY AUDIT",
+    id: "python-essentials",
+    label: "CISCO PYTHON ESSENTIALS",
+    category: "certifications",
+    iconType: "cert",
+    accentClass: "text-emerald-400",
+  },
+  {
+    id: "cisco-cyber",
+    label: "CISCO CYBERSECURITY",
     category: "certifications",
     iconType: "security",
     accentClass: "text-rose-400",
+  },
+  {
+    id: "cisco-data",
+    label: "CISCO DATA ANALYTICS",
+    category: "certifications",
+    iconType: "data",
+    accentClass: "text-amber-400",
+  },
+  {
+    id: "cisco-support",
+    label: "CISCO IT SUPPORT",
+    category: "certifications",
+    iconType: "cert",
+    accentClass: "text-sky-400",
+  },
+  {
+    id: "bnsp",
+    label: "BNSP PROGRAMMER",
+    category: "certifications",
+    iconType: "cert",
+    accentClass: "text-teal-400",
+  },
+  {
+    id: "gdgoc-be",
+    label: "GDGOC BACK-END DEV",
+    category: "certifications",
+    iconType: "backend",
+    accentClass: "text-violet-400",
   },
 ];
 
@@ -136,6 +171,8 @@ function renderTileIcon(iconType: TechTile["iconType"], accentClass: string) {
       return <GitBranch className={cls} />;
     case "security":
       return <ShieldCheck className={cls} />;
+    default:
+      return <Terminal className={cls} />;
   }
 }
 
@@ -182,7 +219,6 @@ export default function CoreTechMarquee() {
       ref={sectionRef}
       className="relative py-16 md:py-20 bg-obsidian border-t border-white/10 overflow-hidden"
     >
-      {/* Grid Teknis Samar ala Referensi */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -258,7 +294,6 @@ export default function CoreTechMarquee() {
         </div>
       </div>
 
-      {/* Jalur 1: Bergerak ke Kiri */}
       <div
         key={`top-track-${filter}-${filterTick}`}
         onMouseEnter={() => setIsPaused(true)}
@@ -280,7 +315,6 @@ export default function CoreTechMarquee() {
                 key={`top-${tile.id}-${i}`}
                 className="w-56 sm:w-64 shrink-0 rounded-2xl bg-[#141414]/90 border border-white/10 p-5 flex flex-col items-center justify-center gap-3"
               >
-                {/* Badge dengan border setengah saja (bagian atas & kanan) */}
                 <span
                   className={`relative self-end -mt-2 -mr-1 font-mono text-[9px] font-bold tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full overflow-hidden ${
                     isCert
@@ -313,7 +347,6 @@ export default function CoreTechMarquee() {
         </div>
       </div>
 
-      {/* Jalur 2: Bergerak ke Kanan (Berlawanan Arah) */}
       <div
         key={`bottom-track-${filter}-${filterTick}`}
         onMouseEnter={() => setIsPaused(true)}
@@ -335,7 +368,6 @@ export default function CoreTechMarquee() {
                 key={`bottom-${tile.id}-${i}`}
                 className="w-56 sm:w-64 shrink-0 rounded-2xl bg-[#141414]/90 border border-white/10 p-5 flex flex-col items-center justify-center gap-3"
               >
-                {/* Badge dengan border setengah saja (bagian atas & kanan) */}
                 <span
                   className={`relative self-end -mt-2 -mr-1 font-mono text-[9px] font-bold tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full overflow-hidden ${
                     isCert

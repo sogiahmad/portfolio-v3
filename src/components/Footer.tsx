@@ -47,9 +47,9 @@ export default function Footer() {
               {monumentWord}
             </div>
             <p className="font-sans text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed">
-              Information Systems student at UIN Syarif Hidayatullah Jakarta
-              with business management coursework, building practical web
-              applications and data-driven solutions.
+              Information Systems undergraduate at UIN Syarif Hidayatullah
+              Jakarta building full-stack &amp; backend web systems, security
+              audits, and data-driven solutions with Python and Tableau.
             </p>
             <div className="pt-1">
               <button
