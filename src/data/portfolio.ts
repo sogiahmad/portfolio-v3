@@ -250,7 +250,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Accelerated citizen navigation by combining instant category search, field-photo verification popups, and direct Google Maps routing in a single responsive interface.",
       "Built multi-basemap Leaflet controls and facility drawer navigation for smooth local exploration.",
     ],
-    images: ["/images/bulus1.png", "/images/bulus2.png"],
+    images: ["/images/bulus1.png", "/images/bulus2.jpeg"],
     slotLabels: [
       "BULUSGEO • LEBAK BULUS PUBLIC FACILITIES GALLERY",
       "BULUSGEO • LANDING HERO, SEARCH & CATEGORY FILTER",
