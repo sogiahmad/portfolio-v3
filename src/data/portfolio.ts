@@ -298,7 +298,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Built an interactive Tableau Public dashboard combining KPI cards, dual-axis profit-margin charts, and category sensitivity filters for safer margin control.",
       "Processed and engineered relational e-commerce tables in Python (pandas) into a visualization-ready dataset.",
     ],
-    images: ["/images/tableau1.png", "/images/tableau2.png"],
+    images: ["/images/tableu1.png", "/images/tableu2.png"],
     slotLabels: [
       "TABLEAU PUBLIC • DISCOUNT & PROFITABILITY DASHBOARD",
       "PYTHON PANDAS • CATEGORY SENSITIVITY & CORRELATION",
