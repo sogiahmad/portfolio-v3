@@ -14,6 +14,8 @@ import {
   GitBranch,
   ShieldCheck,
   Server,
+  Compass,
+  Headphones,
   Pause,
   Play,
 } from "lucide-react";
@@ -28,12 +30,14 @@ interface TechTile {
   category: "stack" | "certifications";
   iconType:
     | "db"
+    | "python"
     | "js"
-    | "php"
+    | "gis"
     | "html"
     | "css"
     | "data"
     | "cert"
+    | "support"
     | "backend"
     | "git"
     | "security";
@@ -52,7 +56,7 @@ const TECH_TILES: TechTile[] = [
     id: "python-flask",
     label: "PYTHON, FLASK & PANDAS",
     category: "stack",
-    iconType: "js",
+    iconType: "python",
     accentClass: "text-amber-300",
   },
   {
@@ -73,14 +77,14 @@ const TECH_TILES: TechTile[] = [
     id: "codeigniter-leaflet",
     label: "CODEIGNITER & LEAFLET",
     category: "stack",
-    iconType: "php",
+    iconType: "gis",
     accentClass: "text-indigo-400",
   },
   {
     id: "javascript",
     label: "JAVASCRIPT",
     category: "stack",
-    iconType: "terminal" as never,
+    iconType: "js",
     accentClass: "text-yellow-300",
   },
   {
@@ -129,7 +133,7 @@ const TECH_TILES: TechTile[] = [
     id: "cisco-support",
     label: "CISCO IT SUPPORT",
     category: "certifications",
-    iconType: "cert",
+    iconType: "support",
     accentClass: "text-sky-400",
   },
   {
@@ -153,10 +157,12 @@ function renderTileIcon(iconType: TechTile["iconType"], accentClass: string) {
   switch (iconType) {
     case "db":
       return <Database className={cls} />;
+    case "python":
+      return <Code2 className={cls} />;
     case "js":
       return <Terminal className={cls} />;
-    case "php":
-      return <Code2 className={cls} />;
+    case "gis":
+      return <Compass className={cls} />;
     case "html":
       return <FileCode2 className={cls} />;
     case "css":
@@ -165,6 +171,8 @@ function renderTileIcon(iconType: TechTile["iconType"], accentClass: string) {
       return <BarChart3 className={cls} />;
     case "cert":
       return <Award className={cls} />;
+    case "support":
+      return <Headphones className={cls} />;
     case "backend":
       return <Server className={cls} />;
     case "git":
@@ -172,7 +180,7 @@ function renderTileIcon(iconType: TechTile["iconType"], accentClass: string) {
     case "security":
       return <ShieldCheck className={cls} />;
     default:
-      return <Terminal className={cls} />;
+      return <Code2 className={cls} />;
   }
 }
 
