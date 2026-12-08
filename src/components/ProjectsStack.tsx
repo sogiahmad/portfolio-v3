@@ -53,6 +53,37 @@ function getThreeDistinctDots(palette?: string[]): string[] {
   return result.slice(0, 3);
 }
 
+function handleSmartImageFallback(
+  e: React.SyntheticEvent<HTMLImageElement, Event>
+) {
+  const img = e.currentTarget;
+  const currentSrc = img.getAttribute("src") || "";
+  const triedList = (img.dataset.triedExt || "")
+    .split(",")
+    .filter(Boolean);
+
+  const match = currentSrc.match(/^(.*?)(\.(?:jpg|jpeg|png|webp))(\?.*)?$/i);
+  if (!match) {
+    img.style.display = "none";
+    return;
+  }
+
+  const [, basePath, currentExt, query = ""] = match;
+  const candidates = [".png", ".jpg", ".jpeg", ".webp"].filter(
+    (ext) =>
+      ext.toLowerCase() !== currentExt.toLowerCase() &&
+      !triedList.includes(ext.toLowerCase())
+  );
+
+  if (candidates.length > 0) {
+    const nextExt = candidates[0];
+    img.dataset.triedExt = [...triedList, nextExt.toLowerCase()].join(",");
+    img.src = `${basePath}${nextExt}${query}`;
+  } else {
+    img.style.display = "none";
+  }
+}
+
 export default function ProjectsStack() {
   const containerRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -384,12 +415,7 @@ export default function ProjectsStack() {
                       <img
                         src={imgSrc}
                         alt={project.slotLabels[sIdx] || project.title}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          if (target.src.endsWith(".jpg")) {
-                            target.src = target.src.replace(/\.jpg$/, ".jpeg");
-                          }
-                        }}
+                        onError={handleSmartImageFallback}
                         className={`w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
                           isCurrentCard ? "scale-[1.012]" : "scale-100"
                         }`}
