@@ -525,15 +525,17 @@ export default function ProjectsStack() {
                 ))}
               </div>
 
-              <a
-                href={selectedProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-sans font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors"
-              >
-                <span>VIEW PROFILE / REPO</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              {selectedProject.repoUrl && (
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-sans font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors"
+                >
+                  <span>VIEW PROFILE / REPO</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
         </div>

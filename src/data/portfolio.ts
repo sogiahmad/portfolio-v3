@@ -21,7 +21,7 @@ export interface ProjectItem {
   impact: string[];
   images: [string, string];
   slotLabels: [string, string];
-  repoUrl: string;
+  repoUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -48,7 +48,7 @@ export const PROFILE_DATA = {
   heroTagline:
     "FULL-STACK WEB & BACKEND DEVELOPER TURNING IDEAS INTO SECURE, SCALABLE & DATA-DRIVEN DIGITAL SOLUTIONS.",
   aboutParagraph:
-    "I'm Syauqi Ahmad, an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with hands-on experience building a full-stack hospital IT system (ICT Helpdesk & Asset Management) at Rumah Sakit Pertamina Jaya. Certified across 6 industry credentials including Cisco Cybersecurity, Data Analytics, Python Essentials, and BNSP Computer Programming, I combine full-stack web & backend development, security vulnerability research (CVSS 7.5), and data analytics (Python & Tableau) to build secure, scalable digital solutions.",
+    "I'm Syauqi Ahmad, an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with hands-on experience building a full-stack hospital IT system (ICT Helpdesk & Asset Management) at Rumah Sakit Pertamina Jaya. Certified across 6 industry credentials including Cisco Cybersecurity, Data Analytics, Python Essentials, and BNSP Computer Programming, I combine full-stack web & backend development, security vulnerability research (CVSS 7.5), data analytics (Python & Tableau), and UI/UX & Knowledge Management System (KMS) conceptual design to build secure, scalable digital solutions.",
   metrics: [
     { value: "3.47", label: "GPA / 4.00 AT UIN JAKARTA" },
     { value: "500+", label: "STUDENT ASPIRATIONS MANAGED" },
@@ -163,7 +163,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "SECURITY AUDIT • CVSS 7.5 ASSESSMENT",
       "REMEDIATION • .HTACCESS SERVER HARDENING",
     ],
-    repoUrl: "https://www.linkedin.com/in/uqi19/",
   },
   {
     id: "proj-03",
@@ -232,7 +231,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "MEGA BAJA • COMPANY PROFILE INTERFACE",
       "MEGA BAJA • RESPONSIVE NAVIGATION FLOW",
     ],
-    repoUrl: "https://www.linkedin.com/in/uqi19/",
   },
   {
     id: "proj-06",
@@ -298,12 +296,39 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Built an interactive Tableau Public dashboard combining KPI cards, dual-axis profit-margin charts, and category sensitivity filters for safer margin control.",
       "Processed and engineered relational e-commerce tables in Python (pandas) into a visualization-ready dataset.",
     ],
-    images: ["/images/tableu1.png", "/images/tableu2.png"],
+    images: ["/images/tableau1.png", "/images/tableau2.png"],
     slotLabels: [
       "TABLEAU PUBLIC • DISCOUNT & PROFITABILITY DASHBOARD",
       "PYTHON PANDAS • CATEGORY SENSITIVITY & CORRELATION",
     ],
-    repoUrl: "https://github.com/sogiahmad",
+  },
+  {
+    id: "proj-09",
+    number: "09",
+    category: "UI/UX & KMS DESIGN",
+    year: "2026",
+    title: "SI-KNOWLEDGEHUB — KMS & INTEGRATED STUDENT PORTAL",
+    subtitle:
+      "Conceptual Web UI & Information Architecture for Information Systems UIN Jakarta",
+    tags: [
+      "UI/UX DESIGN",
+      "INFORMATION ARCHITECTURE",
+      "FIGMA",
+      "KNOWLEDGE MANAGEMENT",
+    ],
+    palette: ["#0284C7", "#FBBF24", "#1C1C1C"],
+    summary:
+      "Led the web UI concept design and interactive Figma prototyping in a 3-person team (Group 2) for SI-KnowledgeHub, a centralized Knowledge Management System & Integrated Student Service Portal concept for the Information Systems Study Program at UIN Syarif Hidayatullah Jakarta.",
+    impact: [
+      "Designed an integrated portal interface consolidating thesis SOPs, MBKM conversion guides, official templates, and self-service academic workflows into a single searchable hub.",
+      "Structured a 7-stage Knowledge Management lifecycle (Identify, Capture, Validate, Store, Share, Use, Update) and role-based governance across Students, Knowledge Owners, Knowledge Admins, and Alumni.",
+      "Established content verification badges, versioning indicators, and periodic review controls to prevent outdated academic guidance and repetitive administrative inquiries.",
+    ],
+    images: ["/images/kms1.jpeg", "/images/kms2.jpeg"],
+    slotLabels: [
+      "SI-KNOWLEDGEHUB • PORTAL HERO & REPOSITORY SEARCH UI",
+      "SI-KNOWLEDGEHUB • INTEGRATED SERVICES & KMS GOVERNANCE",
+    ],
   },
 ];
 
