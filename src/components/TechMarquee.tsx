@@ -304,8 +304,6 @@ export default function CoreTechMarquee() {
 
       <div
         key={`top-track-${filter}-${filterTick}`}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
         style={{ animation: "trackFadeIn 0.35s ease-out" }}
         className="marquee-entrance section-reveal-item relative z-10 overflow-hidden py-2"
       >
@@ -357,8 +355,6 @@ export default function CoreTechMarquee() {
 
       <div
         key={`bottom-track-${filter}-${filterTick}`}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
         style={{ animation: "trackFadeIn 0.35s ease-out" }}
         className="marquee-entrance section-reveal-item relative z-10 overflow-hidden py-2 mt-2"
       >

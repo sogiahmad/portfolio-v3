@@ -24,7 +24,8 @@ const SECONDARY_BAND_ITEMS = [
 
 export default function BrandBanner() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
+  const rafRef = useRef<number | null>(null);
+  const [spotlightActive, setSpotlightActive] = useState(false);
   const [goldBurst, setGoldBurst] = useState<{
     x: number;
     y: number;
@@ -32,32 +33,81 @@ export default function BrandBanner() {
   } | null>(null);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (el) {
+      el.style.setProperty("--spot-x", "50%");
+      el.style.setProperty("--spot-y", "50%");
+      el.style.setProperty("--px", "0px");
+      el.style.setProperty("--py", "0px");
+    }
+
     const ctx = gsap.context(() => {
       gsap.from(".banner-entrance", {
-        y: 42,
+        y: 24,
         opacity: 0,
-        duration: 0.82,
-        stagger: 0.14,
-        ease: "power3.out",
+        duration: 0.65,
+        stagger: 0.08,
+        clearProps: "transform",
+        ease: "power2.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%",
-          toggleActions: "play reverse play reverse",
+          start: "top 85%",
+          once: true,
         },
       });
     }, sectionRef);
-    return () => ctx.revert();
+
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+      ctx.revert();
+    };
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const xPct = Math.max(
+      0,
+      Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)
+    );
+    const yPct = Math.max(
+      0,
+      Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)
+    );
+    const px = ((xPct - 50) / 50) * 8;
+    const py = ((yPct - 50) / 50) * 6;
+
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+    }
+
+    rafRef.current = requestAnimationFrame(() => {
+      el.style.setProperty("--spot-x", `${xPct.toFixed(2)}%`);
+      el.style.setProperty("--spot-y", `${yPct.toFixed(2)}%`);
+      el.style.setProperty("--px", `${px.toFixed(2)}px`);
+      el.style.setProperty("--py", `${py.toFixed(2)}px`);
+    });
+
+    if (!spotlightActive) {
+      setSpotlightActive(true);
+    }
   };
 
   const handleMouseLeave = () => {
-    setSpotlight((prev) => ({ ...prev, active: false }));
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    const el = sectionRef.current;
+    if (el) {
+      el.style.setProperty("--px", "0px");
+      el.style.setProperty("--py", "0px");
+    }
+    setSpotlightActive(false);
   };
 
   const handleSectionClick = (e: React.MouseEvent<HTMLElement>) => {
@@ -68,9 +118,6 @@ export default function BrandBanner() {
       key: Date.now(),
     });
   };
-
-  const parallaxOffsetX = spotlight.active ? ((spotlight.x - 50) / 50) * 8 : 0;
-  const parallaxOffsetY = spotlight.active ? ((spotlight.y - 50) / 50) * 6 : 0;
 
   return (
     <section
@@ -99,17 +146,20 @@ export default function BrandBanner() {
           draggable={false}
           onDragStart={(e) => e.preventDefault()}
           style={{
-            opacity: spotlight.active ? 0.42 : 0,
-            WebkitMaskImage: `radial-gradient(340px circle at ${spotlight.x}% ${spotlight.y}%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 75%)`,
-            maskImage: `radial-gradient(340px circle at ${spotlight.x}% ${spotlight.y}%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 75%)`,
+            opacity: spotlightActive ? 0.42 : 0,
+            WebkitMaskImage:
+              "radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0,0,0,0.45) 45%, transparent 75%)",
+            maskImage:
+              "radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0,0,0,0.45) 45%, transparent 75%)",
           }}
           className="absolute inset-0 w-full h-full object-cover object-center sepia-[0.55] saturate-150 transition-opacity duration-300 select-none pointer-events-none"
         />
 
         <div
           style={{
-            opacity: spotlight.active ? 1 : 0,
-            background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, rgba(245,158,11,0.22), rgba(255,77,0,0.08) 45%, transparent 75%)`,
+            opacity: spotlightActive ? 1 : 0,
+            background:
+              "radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(245,158,11,0.22), rgba(255,77,0,0.08) 45%, transparent 75%)",
           }}
           className="absolute inset-0 transition-opacity duration-300"
         />
@@ -129,9 +179,8 @@ export default function BrandBanner() {
       <div className="banner-entrance section-reveal-item relative z-10 max-w-[1340px] mx-auto px-6 md:px-12">
         <div
           style={{
-            transform: `translate3d(${parallaxOffsetX * -0.4}px, ${
-              parallaxOffsetY * -0.35
-            }px, 0)`,
+            transform:
+              "translate3d(calc(var(--px, 0px) * -0.4), calc(var(--py, 0px) * -0.35), 0)",
           }}
           className="overflow-hidden select-none transition-transform duration-300 ease-out"
         >
@@ -266,7 +315,7 @@ export default function BrandBanner() {
           <div className="mt-7">
             <a
               href="#experience"
-              className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-black/50 hover:bg-amber-500/15 border border-amber-400/45 text-white font-sans font-bold text-xs tracking-wide transition-all duration-300 backdrop-blur-sm"
+              className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-black/75 hover:bg-amber-500/15 border border-amber-400/45 text-white font-sans font-bold text-xs tracking-wide transition-colors duration-300"
             >
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span>View Experience</span>
@@ -276,9 +325,8 @@ export default function BrandBanner() {
 
         <div
           style={{
-            transform: `translate3d(${parallaxOffsetX * 0.45}px, ${
-              parallaxOffsetY * 0.35
-            }px, 0)`,
+            transform:
+              "translate3d(calc(var(--px, 0px) * 0.45), calc(var(--py, 0px) * 0.35), 0)",
           }}
           className="lg:col-span-5 flex flex-col lg:items-end lg:text-right space-y-6 transition-transform duration-300 ease-out"
         >
