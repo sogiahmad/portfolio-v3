@@ -9,25 +9,25 @@ import {
   FileCode2,
   Palette,
   BarChart3,
-  Award,
   Terminal,
   GitBranch,
-  ShieldCheck,
   Server,
   Compass,
-  Headphones,
+  Layers,
   Pause,
   Play,
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type TechCategory = "all" | "stack" | "certifications";
+type TechGroup = "all" | "web" | "data-gis";
 
-interface TechTile {
+interface TechStackCard {
   id: string;
   label: string;
-  category: "stack" | "certifications";
+  group: "web" | "data-gis";
+  badgeText: string;
+  logoSrc: string;
   iconType:
     | "db"
     | "python"
@@ -36,123 +36,127 @@ interface TechTile {
     | "html"
     | "css"
     | "data"
-    | "cert"
-    | "support"
     | "backend"
     | "git"
-    | "security";
+    | "orm";
   accentClass: string;
 }
 
-const TECH_TILES: TechTile[] = [
+const STACK_CARDS: TechStackCard[] = [
   {
     id: "nextjs",
-    label: "NEXT.JS & PRISMA",
-    category: "stack",
+    label: "NEXT.JS",
+    group: "web",
+    badgeText: "FRAMEWORK",
+    logoSrc: "/images/Next.js.png",
     iconType: "backend",
+    accentClass: "text-white",
+  },
+  {
+    id: "prisma",
+    label: "PRISMA ORM",
+    group: "web",
+    badgeText: "ORM",
+    logoSrc: "/images/prisma (1).png",
+    iconType: "orm",
     accentClass: "text-emerald-400",
   },
   {
-    id: "python-flask",
-    label: "PYTHON, FLASK & PANDAS",
-    category: "stack",
-    iconType: "python",
+    id: "flask",
+    label: "FLASK",
+    group: "web",
+    badgeText: "BACKEND",
+    logoSrc: "/images/Flask.png",
+    iconType: "backend",
     accentClass: "text-amber-300",
   },
   {
-    id: "tableau-public",
-    label: "TABLEAU PUBLIC",
-    category: "stack",
-    iconType: "data",
-    accentClass: "text-sky-400",
-  },
-  {
-    id: "mysql",
-    label: "MYSQL & SQL",
-    category: "stack",
-    iconType: "db",
-    accentClass: "text-cyan-400",
-  },
-  {
-    id: "codeigniter-leaflet",
-    label: "CODEIGNITER & LEAFLET",
-    category: "stack",
-    iconType: "gis",
-    accentClass: "text-indigo-400",
+    id: "codeigniter",
+    label: "CODEIGNITER",
+    group: "web",
+    badgeText: "PHP MVC",
+    logoSrc: "/images/CodeIgniter.png",
+    iconType: "backend",
+    accentClass: "text-orange-400",
   },
   {
     id: "javascript",
     label: "JAVASCRIPT",
-    category: "stack",
+    group: "web",
+    badgeText: "FRONTEND",
+    logoSrc: "/images/JavaScript.png",
     iconType: "js",
     accentClass: "text-yellow-300",
   },
   {
     id: "html5",
     label: "HTML5",
-    category: "stack",
+    group: "web",
+    badgeText: "MARKUP",
+    logoSrc: "/images/HTML5.png",
     iconType: "html",
     accentClass: "text-accent",
   },
   {
     id: "css3",
     label: "CSS3 & UI/UX",
-    category: "stack",
+    group: "web",
+    badgeText: "STYLING",
+    logoSrc: "/images/CSS3.png",
     iconType: "css",
     accentClass: "text-pink-400",
   },
   {
-    id: "git-github",
+    id: "git",
     label: "GIT & GITHUB",
-    category: "stack",
+    group: "web",
+    badgeText: "VERSIONING",
+    logoSrc: "/images/Git.png",
     iconType: "git",
     accentClass: "text-orange-400",
   },
   {
-    id: "python-essentials",
-    label: "CISCO PYTHON ESSENTIALS",
-    category: "certifications",
-    iconType: "cert",
+    id: "python",
+    label: "PYTHON & PANDAS",
+    group: "data-gis",
+    badgeText: "DATA & LOGIC",
+    logoSrc: "/images/Python.png",
+    iconType: "python",
+    accentClass: "text-amber-300",
+  },
+  {
+    id: "mysql",
+    label: "MYSQL & SQL",
+    group: "data-gis",
+    badgeText: "DATABASE",
+    logoSrc: "/images/MySQL.png",
+    iconType: "db",
+    accentClass: "text-cyan-400",
+  },
+  {
+    id: "leaflet",
+    label: "LEAFLET WEBGIS",
+    group: "data-gis",
+    badgeText: "SPATIAL",
+    logoSrc: "/images/leaflet (1).png",
+    iconType: "gis",
     accentClass: "text-emerald-400",
   },
   {
-    id: "cisco-cyber",
-    label: "CISCO CYBERSECURITY",
-    category: "certifications",
-    iconType: "security",
-    accentClass: "text-rose-400",
-  },
-  {
-    id: "cisco-data",
-    label: "CISCO DATA ANALYTICS",
-    category: "certifications",
+    id: "tableau",
+    label: "TABLEAU PUBLIC",
+    group: "data-gis",
+    badgeText: "ANALYTICS",
+    logoSrc: "/images/tableau (1).png",
     iconType: "data",
-    accentClass: "text-amber-400",
-  },
-  {
-    id: "cisco-support",
-    label: "CISCO IT SUPPORT",
-    category: "certifications",
-    iconType: "support",
     accentClass: "text-sky-400",
-  },
-  {
-    id: "bnsp",
-    label: "BNSP PROGRAMMER",
-    category: "certifications",
-    iconType: "cert",
-    accentClass: "text-teal-400",
-  },
-  {
-    id: "gdgoc-be",
-    label: "GDGOC BACK-END DEV",
-    category: "certifications",
-    iconType: "backend",
-    accentClass: "text-violet-400",
   },
 ];
 
-function renderTileIcon(iconType: TechTile["iconType"], accentClass: string) {
+function renderFallbackIcon(
+  iconType: TechStackCard["iconType"],
+  accentClass: string
+) {
   const cls = `w-6 h-6 ${accentClass}`;
   switch (iconType) {
     case "db":
@@ -169,26 +173,23 @@ function renderTileIcon(iconType: TechTile["iconType"], accentClass: string) {
       return <Palette className={cls} />;
     case "data":
       return <BarChart3 className={cls} />;
-    case "cert":
-      return <Award className={cls} />;
-    case "support":
-      return <Headphones className={cls} />;
+    case "orm":
+      return <Layers className={cls} />;
     case "backend":
       return <Server className={cls} />;
     case "git":
       return <GitBranch className={cls} />;
-    case "security":
-      return <ShieldCheck className={cls} />;
     default:
       return <Code2 className={cls} />;
   }
 }
 
-export default function CoreTechMarquee() {
+export default function TechMarquee() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [filter, setFilter] = useState<TechCategory>("all");
+  const [filter, setFilter] = useState<TechGroup>("all");
   const [isPaused, setIsPaused] = useState(false);
   const [filterTick, setFilterTick] = useState(0);
+  const [brokenLogos, setBrokenLogos] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -210,16 +211,20 @@ export default function CoreTechMarquee() {
 
   const filtered =
     filter === "all"
-      ? TECH_TILES
-      : TECH_TILES.filter((item) => item.category === filter);
+      ? STACK_CARDS
+      : STACK_CARDS.filter((item) => item.group === filter);
 
-  const baseList = filtered.length > 0 ? filtered : TECH_TILES;
+  const baseList = filtered.length > 0 ? filtered : STACK_CARDS;
   const topRowItems = [...baseList, ...baseList, ...baseList];
   const bottomRowItems = [
     ...baseList.slice().reverse(),
     ...baseList.slice().reverse(),
     ...baseList.slice().reverse(),
   ];
+
+  const handleLogoError = (src: string) => {
+    setBrokenLogos((prev) => ({ ...prev, [src]: true }));
+  };
 
   return (
     <section
@@ -240,15 +245,15 @@ export default function CoreTechMarquee() {
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="marquee-entrance section-reveal-item flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <span className="font-mono text-[11px] tracking-[0.18em] text-neutral-400 uppercase">
-            CORE TECH STACK &amp; CERTIFICATIONS
+            CORE TECH STACK
           </span>
 
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                { key: "all", label: "ALL" },
-                { key: "stack", label: "TECH STACK" },
-                { key: "certifications", label: "CERTIFICATIONS" },
+                { key: "all", label: "ALL STACK" },
+                { key: "web", label: "WEB & BACKEND" },
+                { key: "data-gis", label: "DATA & WEBGIS" },
               ] as const
             ).map((tab) => {
               const isSelected = filter === tab.key;
@@ -315,15 +320,16 @@ export default function CoreTechMarquee() {
           className="flex w-max gap-4 px-6"
         >
           {topRowItems.map((tile, i) => {
-            const isCert = tile.category === "certifications";
+            const isDataOrGis = tile.group === "data-gis";
+            const useFallback = brokenLogos[tile.logoSrc];
             return (
               <div
                 key={`top-${tile.id}-${i}`}
-                className="w-56 sm:w-64 shrink-0 rounded-2xl bg-[#141414]/90 border border-white/10 p-5 flex flex-col items-center justify-center gap-3"
+                className="w-56 sm:w-64 shrink-0 rounded-2xl bg-[#141414]/90 border border-white/10 hover:border-amber-400/40 transition-colors p-5 flex flex-col items-center justify-center gap-3"
               >
                 <span
                   className={`relative self-end -mt-2 -mr-1 font-mono text-[9px] font-bold tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full overflow-hidden ${
-                    isCert
+                    isDataOrGis
                       ? "bg-amber-400/10 text-amber-300"
                       : "bg-white/[0.04] text-neutral-300"
                   }`}
@@ -331,17 +337,26 @@ export default function CoreTechMarquee() {
                   <span
                     aria-hidden="true"
                     style={{
-                      animation: `halfBadgeSweep 3.2s ease-in-out ${(i % 4) * 0.35}s infinite`,
+                      animation: `halfBadgeSweep 3.2s ease-in-out ${
+                        (i % 4) * 0.35
+                      }s infinite`,
                     }}
                     className="pointer-events-none absolute top-0 right-0 w-1/2 h-1/2 rounded-tr-full border-t border-r border-amber-300/80"
                   />
-                  <span className="relative z-10">
-                    {isCert ? "CERT" : "STACK"}
-                  </span>
+                  <span className="relative z-10">{tile.badgeText}</span>
                 </span>
 
-                <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
-                  {renderTileIcon(tile.iconType, tile.accentClass)}
+                <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 p-2 flex items-center justify-center overflow-hidden">
+                  {!useFallback ? (
+                    <img
+                      src={tile.logoSrc}
+                      alt={tile.label}
+                      onError={() => handleLogoError(tile.logoSrc)}
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    renderFallbackIcon(tile.iconType, tile.accentClass)
+                  )}
                 </div>
 
                 <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-neutral-200 uppercase text-center">
@@ -366,15 +381,16 @@ export default function CoreTechMarquee() {
           className="flex w-max gap-4 px-6"
         >
           {bottomRowItems.map((tile, i) => {
-            const isCert = tile.category === "certifications";
+            const isDataOrGis = tile.group === "data-gis";
+            const useFallback = brokenLogos[tile.logoSrc];
             return (
               <div
                 key={`bottom-${tile.id}-${i}`}
-                className="w-56 sm:w-64 shrink-0 rounded-2xl bg-[#141414]/90 border border-white/10 p-5 flex flex-col items-center justify-center gap-3"
+                className="w-56 sm:w-64 shrink-0 rounded-2xl bg-[#141414]/90 border border-white/10 hover:border-amber-400/40 transition-colors p-5 flex flex-col items-center justify-center gap-3"
               >
                 <span
                   className={`relative self-end -mt-2 -mr-1 font-mono text-[9px] font-bold tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full overflow-hidden ${
-                    isCert
+                    isDataOrGis
                       ? "bg-amber-400/10 text-amber-300"
                       : "bg-white/[0.04] text-neutral-300"
                   }`}
@@ -382,17 +398,26 @@ export default function CoreTechMarquee() {
                   <span
                     aria-hidden="true"
                     style={{
-                      animation: `halfBadgeSweep 3.2s ease-in-out ${(i % 4) * 0.35}s infinite`,
+                      animation: `halfBadgeSweep 3.2s ease-in-out ${
+                        (i % 4) * 0.35
+                      }s infinite`,
                     }}
                     className="pointer-events-none absolute top-0 right-0 w-1/2 h-1/2 rounded-tr-full border-t border-r border-amber-300/80"
                   />
-                  <span className="relative z-10">
-                    {isCert ? "CERT" : "STACK"}
-                  </span>
+                  <span className="relative z-10">{tile.badgeText}</span>
                 </span>
 
-                <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
-                  {renderTileIcon(tile.iconType, tile.accentClass)}
+                <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 p-2 flex items-center justify-center overflow-hidden">
+                  {!useFallback ? (
+                    <img
+                      src={tile.logoSrc}
+                      alt={tile.label}
+                      onError={() => handleLogoError(tile.logoSrc)}
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    renderFallbackIcon(tile.iconType, tile.accentClass)
+                  )}
                 </div>
 
                 <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-neutral-200 uppercase text-center">

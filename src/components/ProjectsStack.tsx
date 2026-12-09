@@ -3,7 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, CheckCircle2, X, Layers } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  X,
+} from "lucide-react";
 import { PROJECTS_DATA, ProjectItem } from "@/data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -90,6 +97,7 @@ export default function ProjectsStack() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+  const [modalSlideIdx, setModalSlideIdx] = useState(0);
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const [activeCardIdx, setActiveCardIdx] = useState(0);
   const [filterAnimTick, setFilterAnimTick] = useState(0);
@@ -104,6 +112,41 @@ export default function ProjectsStack() {
     visibleProjects.length > 0 ? visibleProjects : PROJECTS_DATA;
   const isSingleCard = listToRender.length === 1;
   const safeActiveIdx = Math.min(activeCardIdx, listToRender.length - 1);
+
+  const openProjectModal = (project: ProjectItem) => {
+    setSelectedProject(project);
+    setModalSlideIdx(0);
+  };
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.setAttribute("data-modal-open", "true");
+    window.dispatchEvent(new Event("lenis:stop"));
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.documentElement.removeAttribute("data-modal-open");
+      window.dispatchEvent(new Event("lenis:start"));
+    };
+  }, [selectedProject]);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const totalSlides = selectedProject.images.length;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "ArrowLeft" && totalSlides > 1) {
+        setModalSlideIdx((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+      }
+      if (e.key === "ArrowRight" && totalSlides > 1) {
+        setModalSlideIdx((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedProject]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -265,11 +308,11 @@ export default function ProjectsStack() {
 
       <div
         key={`list-${activeFilter}-${filterAnimTick}`}
-        className="relative z-10 max-w-[920px] mx-auto"
+        className="relative z-10 max-w-[880px] mx-auto"
       >
         <div
           className={`relative ${
-            isSingleCard ? "pb-4" : "space-y-10 md:space-y-14 pb-8"
+            isSingleCard ? "pb-4" : "space-y-9 md:space-y-12 pb-8"
           }`}
         >
           {listToRender.map((project, index) => {
@@ -277,6 +320,8 @@ export default function ProjectsStack() {
             const isCurrentCard = index === safeActiveIdx;
             const spot = cardSpotlights[project.id];
             const threeDots = getThreeDistinctDots(project.palette);
+            const coverImage = project.images[0];
+            const coverLabel = project.slotLabels[0] || project.title;
 
             return (
               <div
@@ -292,7 +337,7 @@ export default function ProjectsStack() {
                 }}
                 className={`group/card relative ${
                   isSingleCard ? "" : "sticky"
-                } rounded-[1.75rem] bg-[#141414] border p-6 sm:p-8 md:p-9 shadow-[0_-18px_50px_rgba(0,0,0,0.85)] transition-colors duration-300 will-change-transform overflow-hidden ${
+                } rounded-[1.5rem] bg-[#141414] border p-5 sm:p-6 md:p-7 shadow-[0_-18px_50px_rgba(0,0,0,0.85)] transition-colors duration-300 will-change-transform overflow-hidden ${
                   isCurrentCard
                     ? "border-amber-400/40"
                     : "border-white/[0.12] hover:border-white/25"
@@ -320,10 +365,10 @@ export default function ProjectsStack() {
                   className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-0"
                 />
 
-                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                  <div className="flex items-start sm:items-center gap-5 md:gap-6">
+                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="flex items-start sm:items-center gap-4 md:gap-5">
                     <span
-                      className={`font-display text-5xl sm:text-6xl md:text-7xl leading-none select-none shrink-0 transition-all duration-300 ${
+                      className={`font-display text-4xl sm:text-5xl md:text-6xl leading-none select-none shrink-0 transition-all duration-300 ${
                         isCurrentCard
                           ? "text-amber-400/85 scale-[1.03]"
                           : "text-[#3D3D3D] group-hover/card:text-amber-300/50"
@@ -333,14 +378,14 @@ export default function ProjectsStack() {
                     </span>
 
                     <div>
-                      <p className="font-sans font-bold text-[11px] tracking-[0.18em] text-accent uppercase">
+                      <p className="font-sans font-bold text-[10px] tracking-[0.18em] text-accent uppercase">
                         {project.category} · {project.year}
                       </p>
-                      <h3 className="mt-1 font-sans font-extrabold text-lg sm:text-xl md:text-2xl text-white tracking-tight uppercase">
+                      <h3 className="mt-0.5 font-sans font-extrabold text-base sm:text-lg md:text-xl text-white tracking-tight uppercase">
                         {project.title}
                       </h3>
 
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      <div className="mt-2 flex flex-wrap gap-1.5">
                         {project.tags.map((tag, tIdx) => (
                           <span
                             key={tag}
@@ -363,7 +408,7 @@ export default function ProjectsStack() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3.5 self-start lg:self-center shrink-0">
+                  <div className="flex items-center gap-3 self-start lg:self-center shrink-0">
                     <div
                       title="Color Cycle Indicators"
                       className="hidden sm:flex items-center gap-2 mr-0.5"
@@ -393,8 +438,8 @@ export default function ProjectsStack() {
                       />
                       <button
                         type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className="group relative z-10 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#151210] hover:bg-accent text-white font-sans font-bold text-[11px] tracking-[0.14em] uppercase transition-colors duration-300 cursor-pointer"
+                        onClick={() => openProjectModal(project)}
+                        className="group relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#151210] hover:bg-accent text-white font-sans font-bold text-[10px] tracking-[0.14em] uppercase transition-colors duration-300 cursor-pointer"
                       >
                         <span>CASE DETAILS</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-amber-300 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -403,31 +448,44 @@ export default function ProjectsStack() {
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                  {project.images.map((imgSrc, sIdx) => (
-                    <div
-                      key={sIdx}
-                      onClick={() => setSelectedProject(project)}
-                      className="relative rounded-2xl border border-white/10 overflow-hidden group cursor-pointer hover:border-accent/60 transition-colors"
-                    >
-                      <div className="masking-tape w-12 h-3 absolute -top-1 left-5 -rotate-3 opacity-75 z-10 pointer-events-none" />
-
-                      <img
-                        src={imgSrc}
-                        alt={project.slotLabels[sIdx] || project.title}
-                        onError={handleSmartImageFallback}
-                        className={`w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-                          isCurrentCard ? "scale-[1.012]" : "scale-100"
-                        }`}
-                      />
-
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <span className="font-sans font-semibold text-[10px] tracking-[0.14em] text-neutral-200 uppercase">
-                          {project.slotLabels[sIdx]}
-                        </span>
-                      </div>
+                <div
+                  onClick={() => openProjectModal(project)}
+                  className="relative z-10 mt-4 rounded-xl bg-[#0D0D0C] border border-white/10 hover:border-amber-400/50 overflow-hidden group cursor-pointer transition-colors"
+                >
+                  <div className="px-3.5 py-2 bg-[#191817] border-b border-white/[0.08] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-rose-500/80" />
+                      <span className="w-2 h-2 rounded-full bg-amber-400/80" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
+                      <span className="ml-1.5 font-mono text-[10px] tracking-[0.12em] text-neutral-400">
+                        syauqi.portfolio / projects / {project.number}
+                      </span>
                     </div>
-                  ))}
+
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-amber-300/85 uppercase">
+                      {project.images.length} VIEWS
+                    </span>
+                  </div>
+
+                  <div className="relative overflow-hidden bg-black/60 h-[195px] sm:h-[235px] md:h-[255px] flex items-center justify-center">
+                    <img
+                      src={coverImage}
+                      alt={coverLabel}
+                      onError={handleSmartImageFallback}
+                      className={`w-full h-full object-cover object-top block transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                        isCurrentCard ? "scale-[1.01]" : "scale-100"
+                      }`}
+                    />
+                  </div>
+
+                  <div className="px-4 py-2.5 bg-[#121211] border-t border-white/[0.08] flex items-center justify-between gap-3">
+                    <p className="font-sans text-xs text-neutral-300 line-clamp-1">
+                      {project.summary}
+                    </p>
+                    <span className="shrink-0 font-mono text-[10px] font-bold tracking-[0.14em] text-amber-300 uppercase">
+                      DETAILS →
+                    </span>
+                  </div>
                 </div>
               </div>
             );
@@ -453,16 +511,18 @@ export default function ProjectsStack() {
       {selectedProject && (
         <div
           onClick={() => setSelectedProject(null)}
+          onWheel={(e) => e.stopPropagation()}
           style={{ animation: "modalBackdropFade 0.22s ease-out forwards" }}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
         >
           <div
+            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
             style={{
               animation:
                 "modalCardPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards",
             }}
-            className="relative w-full max-w-2xl rounded-3xl bg-[#161616] border border-white/15 p-6 sm:p-9 text-white shadow-2xl overflow-hidden"
+            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[#161616] border border-white/15 p-5 sm:p-7 text-white shadow-2xl"
           >
             <div
               aria-hidden="true"
@@ -477,48 +537,126 @@ export default function ProjectsStack() {
               type="button"
               onClick={() => setSelectedProject(null)}
               aria-label="Close modal"
-              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/5 hover:bg-accent flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-accent flex items-center justify-center transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
 
-            <span className="font-sans font-bold text-xs tracking-[0.18em] text-accent uppercase">
+            <span className="font-sans font-bold text-[11px] tracking-[0.18em] text-accent uppercase">
               PROJECT {selectedProject.number} · {selectedProject.year}
             </span>
-            <h3 className="mt-2 font-sans font-extrabold text-2xl sm:text-3xl uppercase">
+            <h3 className="mt-1 font-sans font-extrabold text-xl sm:text-2xl uppercase pr-10">
               {selectedProject.title}
             </h3>
-            <p className="mt-1 font-sans text-xs text-neutral-400">
+            <p className="mt-0.5 font-sans text-xs text-neutral-400">
               {selectedProject.subtitle}
             </p>
 
-            <p className="mt-5 font-sans text-sm sm:text-base text-neutral-300 leading-relaxed">
-              {selectedProject.summary}
-            </p>
+            <div className="mt-4 rounded-2xl bg-[#0D0D0C] border border-white/10 overflow-hidden">
+              <div className="relative h-[220px] sm:h-[290px] flex items-center justify-center bg-black/80">
+                <img
+                  src={selectedProject.images[modalSlideIdx]}
+                  alt={
+                    selectedProject.slotLabels[modalSlideIdx] ||
+                    selectedProject.title
+                  }
+                  onError={handleSmartImageFallback}
+                  className="w-full h-full object-contain p-2"
+                />
 
-            <div className="mt-6 pt-5 border-t border-white/10">
-              <h4 className="font-sans font-bold text-xs tracking-[0.15em] text-neutral-400 uppercase mb-3">
-                KEY ENGINEERING, SECURITY &amp; DATA IMPACT
-              </h4>
-              <ul className="space-y-2.5">
-                {selectedProject.impact.map((point, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-sm text-neutral-200"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+                {selectedProject.images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setModalSlideIdx((prev) =>
+                          prev === 0
+                            ? selectedProject.images.length - 1
+                            : prev - 1
+                        )
+                      }
+                      aria-label="Previous screenshot"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/75 hover:bg-accent border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setModalSlideIdx((prev) =>
+                          prev === selectedProject.images.length - 1
+                            ? 0
+                            : prev + 1
+                        )
+                      }
+                      aria-label="Next screenshot"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/75 hover:bg-accent border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="px-4 py-2.5 bg-[#121211] border-t border-white/[0.08] flex items-center justify-between gap-3">
+                <span className="font-mono text-[10px] tracking-[0.12em] text-neutral-300 uppercase truncate">
+                  {modalSlideIdx + 1}/{selectedProject.images.length} —{" "}
+                  {selectedProject.slotLabels[modalSlideIdx] ||
+                    selectedProject.title}
+                </span>
+
+                {selectedProject.images.length > 1 && (
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {selectedProject.images.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setModalSlideIdx(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          idx === modalSlideIdx
+                            ? "w-5 bg-amber-400"
+                            : "w-2 bg-white/25 hover:bg-white/45"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-2">
+            <div className="mt-4 rounded-2xl bg-white/[0.02] border border-white/[0.08] p-4">
+              <h4 className="font-mono font-bold text-[10px] tracking-[0.16em] text-amber-300 uppercase mb-1.5">
+                PROJECT DESCRIPTION
+              </h4>
+              <p className="font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                {selectedProject.summary}
+              </p>
+
+              <div className="mt-3.5 pt-3.5 border-t border-white/10">
+                <h5 className="font-mono font-bold text-[10px] tracking-[0.15em] text-neutral-400 uppercase mb-2">
+                  KEY ENGINEERING, SECURITY &amp; DATA IMPACT
+                </h5>
+                <ul className="space-y-1.5">
+                  {selectedProject.impact.map((point, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-xs sm:text-[13px] text-neutral-200"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
                 {selectedProject.tags.map((t) => (
                   <span
                     key={t}
-                    className="font-sans font-semibold text-[10px] px-3 py-1 rounded-full bg-white/5 border border-white/10 text-neutral-300"
+                    className="font-sans font-semibold text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-neutral-300"
                   >
                     {t}
                   </span>
@@ -530,7 +668,7 @@ export default function ProjectsStack() {
                   href={selectedProject.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-sans font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors"
+                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-sans font-bold text-xs uppercase tracking-wider px-5 py-2 rounded-full transition-colors"
                 >
                   <span>VIEW PROFILE / REPO</span>
                   <ArrowUpRight className="w-4 h-4" />

@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TechMarquee from "@/components/TechMarquee";
 import AboutReveal from "@/components/AboutReveal";
+import CertificationsSection from "@/components/CertificationsSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsStack from "@/components/ProjectsStack";
 import BrandBanner from "@/components/BrandBanner";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Hero />
       <TechMarquee />
       <AboutReveal />
+      <CertificationsSection />
       <ServicesSection />
       <ProjectsStack />
       <BrandBanner />

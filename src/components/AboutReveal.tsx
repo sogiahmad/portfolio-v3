@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { GraduationCap, MapPin } from "lucide-react";
+import { Download, GraduationCap, MapPin } from "lucide-react";
 import { PROFILE_DATA } from "@/data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -315,7 +315,7 @@ function MetricCountUpValue({
   }, [value, countTick]);
 
   return (
-    <span className="inline-flex items-baseline justify-center font-display text-3xl md:text-4xl tracking-tight tabular-nums">
+    <span className="inline-flex items-baseline justify-center font-display text-2xl md:text-3xl tracking-tight tabular-nums">
       {renderColoredMetricText(displayText)}
     </span>
   );
@@ -355,10 +355,10 @@ export default function AboutReveal() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".about-entrance", {
-        y: 24,
+        y: 20,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.14,
+        duration: 0.85,
+        stagger: 0.12,
         ease: "power2.out",
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -379,15 +379,15 @@ export default function AboutReveal() {
       const validEduCards = eduCardsRef.current.filter(Boolean);
       if (validEduCards.length > 0 && eduBoxRef.current) {
         validEduCards.forEach((card, i) => {
-          const fromX = i === 0 ? -25 : 25;
+          const fromX = i === 0 ? -20 : 20;
           gsap.fromTo(
             card,
-            { x: fromX, y: 12, opacity: 0 },
+            { x: fromX, y: 10, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.95,
+              duration: 0.9,
               delay: i * 0.08,
               ease: "power2.out",
               scrollTrigger: {
@@ -409,7 +409,7 @@ export default function AboutReveal() {
         ease: "none",
         scrollTrigger: {
           trigger: textBoxRef.current,
-          start: "top 68%",
+          start: "top 72%",
           end: "bottom 58%",
           scrub: 0.85,
         },
@@ -436,8 +436,9 @@ export default function AboutReveal() {
     <section
       id="about"
       ref={sectionRef}
-      className="section-curve -mt-6 relative z-10 py-16 md:py-24 px-6 md:px-12 bg-obsidian border-t border-white/[0.12] overflow-hidden"
+      className="section-curve -mt-6 relative z-10 py-14 md:py-20 px-6 md:px-12 bg-obsidian border-t border-white/[0.12] overflow-hidden"
     >
+      {/* Background Skyline */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
@@ -450,6 +451,7 @@ export default function AboutReveal() {
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/65 to-obsidian" />
       </div>
 
+      {/* Decorative Blueprint Gears */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
@@ -502,210 +504,266 @@ export default function AboutReveal() {
       </div>
 
       <div className="relative z-10 max-w-[1140px] mx-auto">
-        <div className="about-entrance section-reveal-item text-center mb-8 md:mb-10">
-          <h2 className="font-display uppercase text-[clamp(3rem,8.5vw,7rem)] leading-[0.92] tracking-[-0.03em] heading-metallic">
+        {/* Heading */}
+        <div className="about-entrance section-reveal-item text-center mb-7 md:mb-9">
+          <h2 className="font-display uppercase text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.94] tracking-[-0.03em] heading-metallic">
             ABOUT ME
           </h2>
         </div>
 
-        <div
-          ref={textBoxRef}
-          onMouseMove={handleTextBoxMouseMove}
-          onMouseLeave={() =>
-            setBoxSpotlight((prev) => ({ ...prev, active: false }))
-          }
-          className="about-entrance section-reveal-item relative max-w-3xl mx-auto px-6 sm:px-9 md:px-11 py-6 md:py-8 rounded-3xl bg-black/20 border border-white/[0.12] overflow-hidden"
-        >
-          <span
-            aria-hidden="true"
-            style={{
-              background:
-                "linear-gradient(90deg, transparent, #FBBF24, #FF4D00, transparent)",
-              animation: "aboutTopSweep 4.5s ease-in-out infinite",
-            }}
-            className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] opacity-75"
-          />
+        {/* Compact Split Two-Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+          {/* LEFT COLUMN: Compact Portrait Photo + Download CV */}
+          <div className="about-entrance section-reveal-item lg:col-span-4 flex flex-col gap-3 lg:sticky lg:top-24 max-w-[340px] w-full mx-auto lg:max-w-none">
+            <div className="group relative rounded-2xl bg-black/40 border border-white/[0.14] hover:border-amber-400/45 p-2.5 sm:p-3 overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.6)] transition-colors duration-500">
+              <span
+                aria-hidden="true"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, #FBBF24, #FF4D00, transparent)",
+                }}
+                className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] opacity-75"
+              />
 
-          <div
-            aria-hidden="true"
-            style={{
-              opacity: boxSpotlight.active ? 1 : 0,
-              background: `radial-gradient(320px circle at ${boxSpotlight.x}% ${boxSpotlight.y}%, rgba(251, 191, 36, 0.08), transparent 70%)`,
-            }}
-            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          />
+              <div className="masking-tape w-16 h-4 absolute -top-1.5 left-6 -rotate-6 opacity-80 z-20" />
+              <div className="masking-tape w-16 h-4 absolute -top-1.5 right-6 rotate-6 opacity-80 z-20" />
 
-          <div className="masking-tape w-20 h-5 absolute -top-2.5 left-8 -rotate-6 opacity-80" />
-          <div className="masking-tape w-20 h-5 absolute -top-2.5 right-8 rotate-6 opacity-80" />
+              <div className="relative aspect-[4/4.4] max-h-[360px] w-full rounded-xl overflow-hidden bg-neutral-900 border border-white/[0.08]">
+                <img
+                  src="/images/about.jpeg"
+                  alt="Syauqi Ahmad"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent" />
 
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/[0.08] text-[10px] font-mono tracking-[0.14em] text-neutral-400 uppercase">
-            <span className="inline-flex items-center gap-1.5 text-neutral-300">
-              <MapPin className="w-3.5 h-3.5 text-accent" />
-              JAKARTA, INDONESIA
-            </span>
+                <div className="absolute bottom-2.5 inset-x-2.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-sans font-extrabold text-xs sm:text-sm text-white tracking-tight truncate">
+                      Syauqi Ahmad
+                    </p>
+                    <p className="font-mono text-[9px] tracking-[0.12em] text-amber-300 uppercase truncate mt-0.5">
+                      {PROFILE_DATA.roleBadge}
+                    </p>
+                  </div>
+                  <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0" />
+                </div>
+              </div>
+            </div>
+
+            {/* Download CV Button */}
+            <a
+              href="/CV%20Syauqi%20Ahmad%202027%20(1).pdf"
+              download="CV Syauqi Ahmad 2027.pdf"
+              className="group relative w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent via-amber-500 to-accent px-4 py-2.5 font-sans font-extrabold text-xs tracking-[0.12em] text-obsidian uppercase shadow-[0_10px_24px_rgba(255,77,0,0.25)] hover:shadow-[0_14px_30px_rgba(251,191,36,0.35)] hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+              <span>DOWNLOAD MY CV</span>
+            </a>
           </div>
 
-          <p className="relative z-10 font-sans text-left sm:text-center text-base sm:text-lg md:text-[20px] font-semibold leading-[1.58] tracking-[-0.01em]">
-            {words.map((word, index) => {
-              const isHighlight = HIGHLIGHT_TOKENS.has(word);
-              return (
-                <span
-                  key={index}
-                  ref={(el) => {
-                    wordsRef.current[index] = el;
-                  }}
-                  style={{ opacity: 0.14 }}
-                  className={`inline-block mr-[0.28em] will-change-[opacity] ${
-                    isHighlight ? "text-amber-300" : "text-[#F5F3EF]"
-                  }`}
-                >
-                  {word}
-                </span>
-              );
-            })}
-          </p>
-        </div>
-
-        <div
-          ref={metricsBoxRef}
-          className="about-entrance section-reveal-item mt-7 md:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto"
-        >
-          {PROFILE_DATA.metrics.map((metric, idx) => {
-            const isHovered = hoveredMetricIdx === idx;
-            return (
-              <div
-                key={idx}
-                onMouseEnter={() => {
-                  setHoveredMetricIdx(idx);
-                  triggerSingleMetricCount(idx);
+          {/* RIGHT COLUMN: Compact Bio + Metrics + Education */}
+          <div className="lg:col-span-8 flex flex-col gap-3.5">
+            {/* Compact Bio Text Card */}
+            <div
+              ref={textBoxRef}
+              onMouseMove={handleTextBoxMouseMove}
+              onMouseLeave={() =>
+                setBoxSpotlight((prev) => ({ ...prev, active: false }))
+              }
+              className="about-entrance section-reveal-item relative px-5 sm:px-7 py-4.5 md:py-5 rounded-2xl bg-black/25 border border-white/[0.12] overflow-hidden"
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, #FBBF24, #FF4D00, transparent)",
+                  animation: "aboutTopSweep 4.5s ease-in-out infinite",
                 }}
-                onMouseLeave={() => setHoveredMetricIdx(null)}
-                className="group relative rounded-2xl bg-black/50 border border-white/[0.1] px-5 py-4 text-center hover:border-amber-400/45 transition-all duration-500 ease-out overflow-hidden cursor-pointer"
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, transparent, #FBBF24, #FF4D00, transparent)",
-                  }}
-                  className={`absolute top-0 inset-x-0 h-[2px] transition-opacity duration-300 ${
-                    isHovered
-                      ? "opacity-100"
-                      : "opacity-35 group-hover:opacity-80"
-                  }`}
-                />
+                className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] opacity-75"
+              />
 
-                <div className="flex items-center justify-between text-[9px] font-mono tracking-[0.16em] text-neutral-400 mb-1.5">
-                  <span>0{idx + 1}</span>
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full bg-amber-300 transition-transform duration-300 ${
-                      isHovered
-                        ? "scale-125 shadow-[0_0_8px_#FBBF24]"
-                        : "opacity-75"
-                    }`}
-                  />
-                </div>
+              <div
+                aria-hidden="true"
+                style={{
+                  opacity: boxSpotlight.active ? 1 : 0,
+                  background: `radial-gradient(300px circle at ${boxSpotlight.x}% ${boxSpotlight.y}%, rgba(251, 191, 36, 0.08), transparent 70%)`,
+                }}
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              />
 
-                <MetricCountUpValue
-                  value={metric.value}
-                  countTick={cardCountTicks[idx] ?? 0}
-                />
-
-                <span className="mt-1 block font-sans font-semibold text-[10px] tracking-[0.15em] text-neutral-300 uppercase">
-                  {metric.label}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-white/[0.08] text-[9.5px] font-mono tracking-[0.14em] text-neutral-400 uppercase">
+                <span className="inline-flex items-center gap-1.5 text-neutral-300">
+                  <MapPin className="w-3 h-3 text-accent" />
+                  JAKARTA, INDONESIA
                 </span>
+                <span className="text-amber-300/90">PROFILE OVERVIEW</span>
               </div>
-            );
-          })}
-        </div>
 
-        <div
-          ref={eduBoxRef}
-          className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto"
-        >
-          {PROFILE_DATA.education.map((edu, idx) => {
-            const isEduHovered = hoveredEduIdx === idx;
-            return (
-              <div
-                key={idx}
-                ref={(el) => {
-                  eduCardsRef.current[idx] = el;
-                }}
-                onMouseEnter={() => setHoveredEduIdx(idx)}
-                onMouseLeave={() => setHoveredEduIdx(null)}
-                className="group relative rounded-2xl p-[1.5px] overflow-hidden transition-transform duration-500 ease-out hover:-translate-y-0.5 will-change-transform"
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    animation: isEduHovered
-                      ? "eduOrbitBorder 3.2s linear infinite"
-                      : undefined,
-                    background: isEduHovered
-                      ? "conic-gradient(from 0deg, transparent 0%, #FBBF24 20%, #FF4D00 38%, transparent 62%)"
-                      : "rgba(255, 255, 255, 0.1)",
-                  }}
-                  className="pointer-events-none absolute -inset-24 block transition-opacity duration-300 opacity-100"
-                />
-
-                <div className="relative z-10 h-full rounded-[15px] bg-black/50 border border-white/[0.1] group-hover:border-amber-400/45 p-4 sm:p-5 flex items-start gap-4 overflow-hidden transition-colors duration-500 ease-out">
-                  {isEduHovered && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 overflow-hidden"
+              <p className="relative z-10 font-sans text-left text-sm sm:text-[15.5px] md:text-[16.5px] font-semibold leading-[1.56] tracking-[-0.01em]">
+                {words.map((word, index) => {
+                  const isHighlight = HIGHLIGHT_TOKENS.has(word);
+                  return (
+                    <span
+                      key={index}
+                      ref={(el) => {
+                        wordsRef.current[index] = el;
+                      }}
+                      style={{ opacity: 0.14 }}
+                      className={`inline-block mr-[0.28em] will-change-[opacity] ${
+                        isHighlight ? "text-amber-300" : "text-[#F5F3EF]"
+                      }`}
                     >
+                      {word}
+                    </span>
+                  );
+                })}
+              </p>
+            </div>
+
+            {/* Compact Metrics Row */}
+            <div
+              ref={metricsBoxRef}
+              className="about-entrance section-reveal-item grid grid-cols-1 sm:grid-cols-3 gap-3"
+            >
+              {PROFILE_DATA.metrics.map((metric, idx) => {
+                const isHovered = hoveredMetricIdx === idx;
+                return (
+                  <div
+                    key={idx}
+                    onMouseEnter={() => {
+                      setHoveredMetricIdx(idx);
+                      triggerSingleMetricCount(idx);
+                    }}
+                    onMouseLeave={() => setHoveredMetricIdx(null)}
+                    className="group relative rounded-xl bg-black/50 border border-white/[0.1] px-4 py-3 text-center hover:border-amber-400/45 transition-all duration-500 ease-out overflow-hidden cursor-pointer"
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, transparent, #FBBF24, #FF4D00, transparent)",
+                      }}
+                      className={`absolute top-0 inset-x-0 h-[2px] transition-opacity duration-300 ${
+                        isHovered
+                          ? "opacity-100"
+                          : "opacity-35 group-hover:opacity-80"
+                      }`}
+                    />
+
+                    <div className="flex items-center justify-between text-[8.5px] font-mono tracking-[0.16em] text-neutral-400 mb-1">
+                      <span>0{idx + 1}</span>
                       <span
-                        style={{
-                          animation: "eduBubbleFloat 2.1s ease-out infinite",
-                        }}
-                        className="absolute bottom-2 left-8 w-2 h-2 rounded-full bg-amber-300/60 blur-[0.5px]"
-                      />
-                      <span
-                        style={{
-                          animation:
-                            "eduBubbleFloat 2.6s ease-out 0.45s infinite",
-                        }}
-                        className="absolute bottom-1 left-24 w-3 h-3 rounded-full border border-amber-300/50 bg-amber-400/15"
-                      />
-                      <span
-                        style={{
-                          animation:
-                            "eduBubbleFloat 2.3s ease-out 0.85s infinite",
-                        }}
-                        className="absolute bottom-2 right-16 w-2 h-2 rounded-full bg-orange-400/55"
-                      />
-                      <span
-                        style={{
-                          animation:
-                            "eduBubbleFloat 2.8s ease-out 1.2s infinite",
-                        }}
-                        className="absolute bottom-1 right-6 w-2.5 h-2.5 rounded-full border border-amber-200/45 bg-amber-300/15"
+                        className={`w-1.5 h-1.5 rounded-full bg-amber-300 transition-transform duration-300 ${
+                          isHovered
+                            ? "scale-125 shadow-[0_0_8px_#FBBF24]"
+                            : "opacity-75"
+                        }`}
                       />
                     </div>
-                  )}
 
-                  <div className="relative z-10 w-10 h-10 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-105 group-hover:border-amber-300/50">
-                    <GraduationCap className="w-5 h-5 text-accent group-hover:text-amber-300 transition-colors" />
-                  </div>
+                    <MetricCountUpValue
+                      value={metric.value}
+                      countTick={cardCountTicks[idx] ?? 0}
+                    />
 
-                  <div className="relative z-10">
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-amber-400/90 uppercase">
-                      {edu.period}
+                    <span className="mt-0.5 block font-sans font-semibold text-[9.5px] tracking-[0.14em] text-neutral-300 uppercase">
+                      {metric.label}
                     </span>
-                    <h3 className="mt-0.5 font-sans font-extrabold text-sm md:text-base text-white">
-                      {edu.institution}
-                    </h3>
-                    <p className="font-sans font-semibold text-xs text-neutral-300 mt-0.5">
-                      {edu.degree}
-                    </p>
-                    <p className="font-sans text-xs text-neutral-400 mt-1 leading-relaxed">
-                      {edu.note}
-                    </p>
                   </div>
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+
+            {/* Compact Education Cards */}
+            <div
+              ref={eduBoxRef}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+            >
+              {PROFILE_DATA.education.map((edu, idx) => {
+                const isEduHovered = hoveredEduIdx === idx;
+                return (
+                  <div
+                    key={idx}
+                    ref={(el) => {
+                      eduCardsRef.current[idx] = el;
+                    }}
+                    onMouseEnter={() => setHoveredEduIdx(idx)}
+                    onMouseLeave={() => setHoveredEduIdx(null)}
+                    className="group relative rounded-xl p-[1.5px] overflow-hidden transition-transform duration-500 ease-out hover:-translate-y-0.5 will-change-transform"
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        animation: isEduHovered
+                          ? "eduOrbitBorder 3.2s linear infinite"
+                          : undefined,
+                        background: isEduHovered
+                          ? "conic-gradient(from 0deg, transparent 0%, #FBBF24 20%, #FF4D00 38%, transparent 62%)"
+                          : "rgba(255, 255, 255, 0.1)",
+                      }}
+                      className="pointer-events-none absolute -inset-24 block transition-opacity duration-300 opacity-100"
+                    />
+
+                    <div className="relative z-10 h-full rounded-[11px] bg-black/50 border border-white/[0.1] group-hover:border-amber-400/45 p-3.5 sm:p-4 flex items-start gap-3 overflow-hidden transition-colors duration-500 ease-out">
+                      {isEduHovered && (
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 overflow-hidden"
+                        >
+                          <span
+                            style={{
+                              animation: "eduBubbleFloat 2.1s ease-out infinite",
+                            }}
+                            className="absolute bottom-2 left-8 w-2 h-2 rounded-full bg-amber-300/60 blur-[0.5px]"
+                          />
+                          <span
+                            style={{
+                              animation:
+                                "eduBubbleFloat 2.6s ease-out 0.45s infinite",
+                            }}
+                            className="absolute bottom-1 left-24 w-3 h-3 rounded-full border border-amber-300/50 bg-amber-400/15"
+                          />
+                          <span
+                            style={{
+                              animation:
+                                "eduBubbleFloat 2.3s ease-out 0.85s infinite",
+                            }}
+                            className="absolute bottom-2 right-16 w-2 h-2 rounded-full bg-orange-400/55"
+                          />
+                          <span
+                            style={{
+                              animation:
+                                "eduBubbleFloat 2.8s ease-out 1.2s infinite",
+                            }}
+                            className="absolute bottom-1 right-6 w-2.5 h-2.5 rounded-full border border-amber-200/45 bg-amber-300/15"
+                          />
+                        </div>
+                      )}
+
+                      <div className="relative z-10 w-8 h-8 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-105 group-hover:border-amber-300/50">
+                        <GraduationCap className="w-4 h-4 text-accent group-hover:text-amber-300 transition-colors" />
+                      </div>
+
+                      <div className="relative z-10">
+                        <span className="font-mono text-[9.5px] tracking-[0.15em] text-amber-400/90 uppercase">
+                          {edu.period}
+                        </span>
+                        <h3 className="mt-0.5 font-sans font-extrabold text-xs sm:text-sm text-white">
+                          {edu.institution}
+                        </h3>
+                        <p className="font-sans font-semibold text-[11px] sm:text-xs text-neutral-300 mt-0.5">
+                          {edu.degree}
+                        </p>
+                        <p className="font-sans text-[11px] text-neutral-400 mt-1 leading-snug">
+                          {edu.note}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
